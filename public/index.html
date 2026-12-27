@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>43Çiçek | Online Çiçekçi & Özel Tasarım Buketler</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="serverWarningBanner" style="display:none; background:#fff0f2; color:#c92a2a; border-bottom:2px solid #ffc9c9; padding:14px 20px; text-align:center; font-weight:600; font-size:0.95rem;">
+    ⚠️ Bu site Node.js + SQLite backend ile çalışır. Lütfen dosyayı doğrudan açmak yerine terminalde <code>node server.js</code> komutunu çalıştırıp tarayıcıdan <a href="http://localhost:4343" style="text-decoration:underline; color:#b82257;">http://localhost:4343</a> adresine girin.
+  </div>
+  <!-- ÜST MENÜ -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#home" class="brand">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3C13.8 5.2 14.5 7.5 12 9.5C9.5 7.5 10.2 5.2 12 3Z" fill="#d6336c" />
+            <path d="M21 12C18.8 13.8 16.5 14.5 14.5 12C16.5 9.5 18.8 10.2 21 12Z" fill="#f06595" />
+            <path d="M12 21C10.2 18.8 9.5 16.5 12 14.5C14.5 16.5 13.8 18.8 12 21Z" fill="#d6336c" />
+            <path d="M3 12C5.2 10.2 7.5 9.5 9.5 12C7.5 14.5 5.2 13.8 3 12Z" fill="#f06595" />
+            <circle cx="12" cy="12" r="2.6" fill="#ffd43b" />
+          </svg>
+        </span>
+        <span>
+          43Çiçek
+          <span class="brand-sub" data-i18n="brandTagline">Taze Çiçekler, Zarif Anlar</span>
+        </span>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menü">☰</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" data-i18n="navHome">Ana Sayfa</a>
+        <a href="#products" data-i18n="navProducts">Ürünler</a>
+        <a href="#about" data-i18n="navAbout">Hakkımızda</a>
+        <a href="#contact" data-i18n="navContact">İletişim</a>
+        <a href="admin.html" data-i18n="navAdmin">Yönetici</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div id="authNavButtons" style="display: flex; gap: 8px; align-items: center;"></div>
+
+        <button class="btn btn-primary btn-sm cart-btn" id="openCartBtn">
+          <span>🛍️ <span data-i18n="navCart">Sepet</span></span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+
+        <!-- Sağ Üst Köşe Dil Seçeneği -->
+        <div class="lang-switcher" role="group" aria-label="Dil Seçimi">
+          <button class="lang-btn" data-lang="tr" id="langTrBtn">🇹🇷 TR</button>
+          <button class="lang-btn" data-lang="en" id="langEnBtn">🇬🇧 EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ANA SAYFA / HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">🌸 <span data-i18n="heroBadge">Aynı Gün Özenli Teslimat</span></div>
+        <h1 data-i18n="heroTitle">Sevdiklerinize En Zarif Çiçekleri Gönderin</h1>
+        <p data-i18n="heroSubtitle">
+          43Çiçek ile özenle hazırlanan taze güller, orkideler, papatyalar ve özel hediye kutuları kapınıza kadar ulaşıyor.
+        </p>
+        <div class="hero-actions">
+          <a href="#products" class="btn btn-primary" data-i18n="heroBtnShop">Çiçekleri Keşfet</a>
+          <a href="#about" class="btn btn-outline" data-i18n="heroBtnAbout">Hikayemiz</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-image-card">
+          <img src="images/pembe-luks-buket.webp" alt="43Çiçek Özel Buket" />
+        </div>
+        <div class="hero-float-note">
+          <strong data-i18n="heroCardLabel">Özel Tasarım Koleksiyon</strong>
+          <span data-i18n="heroCardText">Her buket sevgiyle hazırlanır</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÖZELLİKLER -->
+  <section class="features-strip">
+    <div class="container features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🌷</div>
+        <div>
+          <h3 data-i18n="feat1Title">Günlük Taze Çiçek</h3>
+          <p data-i18n="feat1Desc">Her sabah seçilen en canlı ve taze çiçekler.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <div>
+          <h3 data-i18n="feat2Title">Güvenli Ödeme</h3>
+          <p data-i18n="feat2Desc">Test (Sandbox) güvenli ödeme sayfası ve kapıda ödeme.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎀</div>
+        <div>
+          <h3 data-i18n="feat3Title">Hızlı Teslimat</h3>
+          <p data-i18n="feat3Desc">Özel kutu ve kurdelelerle zarar görmeden teslimat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÜRÜNLER BÖLÜMÜ -->
+  <section class="section" id="products">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="productsTitle">Çiçek Koleksiyonumuz</h2>
+        <p data-i18n="productsSubtitle">Kategori seçin veya aradığınız çiçeği yazın</p>
+      </div>
+
+      <div class="catalog-controls">
+        <div class="category-pills" id="categoryPills">
+          <button class="cat-pill active" data-cat="all" data-i18n="catAll">Tümü</button>
+          <button class="cat-pill" data-cat="gul" data-i18n="catGul">Gül</button>
+          <button class="cat-pill" data-cat="lale" data-i18n="catLale">Lale</button>
+          <button class="cat-pill" data-cat="papatya" data-i18n="catPapatya">Papatya</button>
+          <button class="cat-pill" data-cat="orkide" data-i18n="catOrkide">Orkide</button>
+          <button class="cat-pill" data-cat="diger" data-i18n="catDiger">Diğer</button>
+        </div>
+
+        <div class="search-box">
+          <input type="text" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="Çiçek veya buket ara..." />
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- HAKKIMIZDA BÖLÜMÜ -->
+  <section class="section about-section" id="about">
+    <div class="container about-grid">
+      <div class="about-text">
+        <h2 data-i18n="aboutTitle" style="font-size: 2rem; margin-bottom: 12px;">43Çiçek Hakkında</h2>
+        <p class="about-lead" data-i18n="aboutLead">Her çiçeğin bir hikayesi, her buketin bir duygusu olduğuna inanıyoruz.</p>
+        <p data-i18n="aboutP1">
+          43Çiçek, en taze mevsim çiçeklerini modern ve zarif tasarımlarla buluşturmak için kuruldu. Gül, orkide, papatya, lale ve özel tasarım aranjmanlarımızı aynı özenle hazırlıyoruz.
+        </p>
+        <p data-i18n="aboutP2">
+          Sipariş verdiğiniz her ürün görseldeki tazelik ve kalite standartlarına uygun olarak paketlenir ve zamanında teslim edilir.
+        </p>
+
+        <div class="about-stats">
+          <div class="stat-box">
+            <strong>15+</strong>
+            <span data-i18n="aboutStat1">Taze Çiçek Çeşidi</span>
+          </div>
+          <div class="stat-box">
+            <strong>%100</strong>
+            <span data-i18n="aboutStat2">Özenli Paketleme</span>
+          </div>
+          <div class="stat-box">
+            <strong>43/43</strong>
+            <span data-i18n="aboutStat3">Müşteri Memnuniyeti</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-gallery">
+        <img src="images/beyaz-orkide.webp" alt="Beyaz Orkide" />
+        <img src="images/pembe-lila-gul-buketi.webp" alt="Pembe ve Lila Güller" />
+      </div>
+    </div>
+  </section>
+
+  <!-- İLETİŞİM BÖLÜMÜ -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="contactTitle">İletişim</h2>
+        <p data-i18n="contactSubtitle">Sorularınız veya özel buket talepleriniz için bize yazabilirsiniz.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="card">
+          <h3 data-i18n="contactInfoTitle">Mağaza Bilgileri</h3>
+          <ul class="contact-info-list">
+            <li>
+              <strong data-i18n="contactAddressLabel">Adres:</strong>
+              <span data-i18n="contactAddress">Çiçekçi Sokak No: 43, Merkez</span>
+            </li>
+            <li>
+              <strong data-i18n="contactPhoneLabel">Telefon:</strong>
+              <span data-i18n="contactPhone">0500 043 00 43</span>
+            </li>
+            <li>
+              <strong data-i18n="contactEmailLabel">E-posta:</strong>
+              <span data-i18n="contactEmail">info@43cicek.com</span>
+            </li>
+            <li>
+              <strong data-i18n="contactHoursLabel">Çalışma Saatleri:</strong>
+              <span data-i18n="contactHours">Her gün 09:00 - 21:00</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div id="contactAlert"></div>
+          <form id="contactForm">
+            <div class="form-group">
+              <label data-i18n="contactFormName" for="contactName">Adınız Soyadınız</label>
+              <input type="text" id="contactName" required />
+            </div>
+            <div class="form-group">
+              <label data-i18n="contactFormEmail" for="contactEmail">E-posta Adresiniz</label>
+              <input type="email" id="contactEmail" required />
+            </div>
+            <div class="form-group">
+              <label data-i18n="contactFormMessage" for="contactMessage">Mesajınız</label>
+              <textarea id="contactMessage" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" data-i18n="contactFormBtn">Mesaj Gönder</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="color: var(--pink-600); font-size: 1.2rem;">🌸 43Çiçek</strong>
+          <p data-i18n="footerDesc" style="color: var(--text-muted); max-width: 380px; margin-top: 6px; font-size: 0.9rem;">
+            Pembe ve beyazın en zarif tonlarıyla sevdiklerinizi mutlu eden online çiçek mağazanız.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="#home" data-i18n="navHome">Ana Sayfa</a>
+          <a href="#products" data-i18n="navProducts">Ürünler</a>
+          <a href="#about" data-i18n="navAbout">Hakkımızda</a>
+          <a href="#contact" data-i18n="navContact">İletişim</a>
+          <a href="admin.html" data-i18n="footerAdminLink">Yönetici Girişi</a>
+        </div>
+      </div>
+      <div class="footer-bottom" data-i18n="footerRights">© 2026 43Çiçek. Tüm hakları saklıdır.</div>
+    </div>
+  </footer>
+
+  <!-- SEPET ÇEKMECESİ -->
+  <div class="overlay drawer-overlay" id="cartOverlay">
+    <div class="drawer">
+      <div class="modal-header">
+        <h3>🛍️ <span data-i18n="cartTitle">Alışveriş Sepetim</span></h3>
+        <button class="close-btn" id="closeCartBtn">×</button>
+      </div>
+      <div class="modal-body" id="cartBody"></div>
+      <div class="modal-footer" id="cartFooter"></div>
+    </div>
+  </div>
+
+  <!-- SİPARİŞ & ÖDEME MODALI -->
+  <div class="overlay" id="checkoutOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>📦 <span data-i18n="checkoutTitle">Teslimat ve Ödeme Bilgileri</span></h3>
+        <button class="close-btn" id="closeCheckoutBtn">×</button>
+      </div>
+      <div class="modal-body" id="checkoutBody"></div>
+    </div>
+  </div>
+
+  <!-- GİRİŞ / KAYIT MODALI -->
+  <div class="overlay" id="authOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="authModalTitle">Giriş Yap</h3>
+        <button class="close-btn" id="closeAuthBtn">×</button>
+      </div>
+      <div class="modal-body" id="authModalBody"></div>
+    </div>
+  </div>
+
+  <!-- HESABIM & SİPARİŞLERİM MODALI -->
+  <div class="overlay" id="accountOverlay">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3>👤 <span data-i18n="accountTitle">Hesabım ve Siparişlerim</span></h3>
+        <button class="close-btn" id="closeAccountBtn">×</button>
+      </div>
+      <div class="modal-body" id="accountModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/translations.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>43Çiçek | Yönetici Paneli</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-logo" aria-hidden="true">🌸</span>
+        <span>
+          43Çiçek
+          <span class="brand-sub" data-i18n="adminBadge">Yönetim Paneli</span>
+        </span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-outline btn-sm" data-i18n="adminBackStore">Mağazaya Dön</a>
+        <div id="adminAuthActions"></div>
+        <div class="lang-switcher">
+          <button class="lang-btn" id="langTrBtn">🇹🇷 TR</button>
+          <button class="lang-btn" id="langEnBtn">🇬🇧 EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container" id="adminRoot"></div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/translations.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
